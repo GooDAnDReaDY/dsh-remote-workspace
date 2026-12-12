@@ -1,3 +1,14 @@
+## [0.3.36]
+
+### Fixed
+- `VaultService.decrypt()` больше не отдаёт plaintext молча: в новом strict-режиме (`vaultRequireEncryption`) значение без `enc:v1:` отклоняется, ошибка внешнего vault приводит к отказу, а не к тихому переходу на внутренний путь, и любая ошибка vault пишется в лог один раз (#176).
+- `encrypt()` в strict-режиме тоже отказывается работать на entropy-fallback без сохранённого мастер-ключа (#176).
+- Клиент и node-тесты больше не держат две разные копии `shouldPoll` и `groupProfiles`: единственный источник — `lib/poll-gate.js` и `lib/profile-groups.js`, клиентская сборка подключает их напрямую (#177).
+
+### Tests
+- `test/vault-strict.test.mjs`: legacy при `require=false`, отказ на plaintext, fail-closed на ошибке vault, успешный внешний vault, отказ entropy-fallback.
+- `test/client-single-source-177.test.mjs`: в панелях нет дублей функций, сборка использует общие модули.
+
 # Changelog
 
 ## 0.3.35

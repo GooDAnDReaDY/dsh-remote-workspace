@@ -324,3 +324,15 @@ All endpoints are hosted under `/dsh-remote-workspace`:
 ## 📄 License
 
 MIT © [GooDAnDReaDY](https://github.com/GooDAnDReaDY)
+
+## Strict vault mode (`vaultRequireEncryption`)
+
+By default the vault stays backward compatible: a value without the `enc:v1:` prefix is treated as legacy
+plaintext, and a failing external `secretVault` falls back to the internal AES-256-GCM path.
+
+With `vaultRequireEncryption: true` there is no fallback:
+
+- plaintext secrets are rejected with `vault decryption failed: plaintext secret rejected in strict mode`;
+- an error from the external vault aborts decryption instead of handing the ciphertext back;
+- encryption refuses the entropy fallback when the master key cannot be persisted;
+- every vault failure is logged once through `ctx.logger.warn`.
