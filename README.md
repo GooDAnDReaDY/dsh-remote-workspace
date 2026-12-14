@@ -180,6 +180,8 @@ Or install using the DSH CLI:
 
 ```bash
 dsh plugin add @goodandready/dsh-remote-workspace
+
+The npm package bundles a pure-JS `ssh2`, so installation runs no native build scripts and needs no `pnpm approve-builds` / `allowBuilds` on DSH 0.3.0-rc.1. Native crypto acceleration is intentionally not bundled; ssh2 uses pure-JS crypto.
 ```
 
 ---

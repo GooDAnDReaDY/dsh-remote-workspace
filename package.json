@@ -1,6 +1,6 @@
 {
   "name": "@goodandready/dsh-remote-workspace",
-  "version": "0.3.36",
+  "version": "0.3.39",
   "description": "Enterprise Remote Workspace Plugin for DeepSeek Harness: SSH2 connection pool, SFTP operations, 3-way conflict-aware mirror sync, port forwarding, and native DSH UI.",
   "type": "module",
   "main": "lib/index.js",
@@ -23,7 +23,7 @@
     "build": "tsup",
     "test": "node scripts/pack-check.mjs && node scripts/build-client.mjs && node --test test/*.test.mjs test/*.test.js",
     "build:client": "node scripts/build-client.mjs",
-    "prepack": "node scripts/build-client.mjs",
+    "prepack": "node scripts/build-client.mjs && node scripts/bundle-ssh2.mjs",
     "pack:check": "node scripts/pack-check.mjs"
   },
   "keywords": [
@@ -59,7 +59,7 @@
     }
   },
   "dependencies": {
-    "ssh2": "^1.17.0"
+    "ssh2": "1.17.0"
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "^4.0.1",
@@ -81,6 +81,10 @@
     "registry": "https://registry.npmjs.org/"
   },
   "engines": {
-    "node": ">=20"
-  }
+    "node": ">=20",
+    "dsh": ">=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "bundledDependencies": [
+    "ssh2"
+  ]
 }
