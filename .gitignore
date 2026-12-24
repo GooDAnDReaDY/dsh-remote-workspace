@@ -7,3 +7,4 @@ dist/
 .dsh-sync-snapshot.json
 *.tgz
 docs/plans/
+openwiki/
