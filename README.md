@@ -338,3 +338,7 @@ With `vaultRequireEncryption: true` there is no fallback:
 - an error from the external vault aborts decryption instead of handing the ciphertext back;
 - encryption refuses the entropy fallback when the master key cannot be persisted;
 - every vault failure is logged once through `ctx.logger.warn`.
+
+## Requirements
+
+- DeepSeek Harness (`dsh`), `engines.dsh`: `>=0.2.1-rc.2 <0.4.0-0 || >=0.3.0-alpha.1 <0.4.0-0 || >=0.4.0-rc.1 <0.5.0-0`.
